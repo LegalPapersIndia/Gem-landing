@@ -1,6 +1,4 @@
 
-
-
 import { motion } from "framer-motion";
 import { FaNewspaper } from "react-icons/fa";
 import { mediaMentions } from "../data";
@@ -16,6 +14,14 @@ const logos = {
   "Hindustan Times": logoHindustanTimes,
   "Business Standard": logoBusinessStandard,
 };
+
+// About Legal Papers India (rotates across the cards)
+const aboutLpi = [
+  "Legal Papers India is a legal compliance and registration consultant based in Noida. We help businesses get their registrations, tax and compliance work done in one place, without the paperwork stress.",
+  "We combine AI technology with experienced professionals to make registration, tax and compliance processes faster, more accurate and fully reliable, so you can focus on growing your business.",
+  "From company registration, GST, FSSAI and IEC to trademark, ISO and GeM, Legal Papers India offers all your business registration and compliance services under one roof.",
+  "Trusted by thousands of happy clients, we offer dedicated support, transparent service and secure handling of your documents and personal details at every step.",
+];
 
 // Brand-inspired accent theme for each publication
 const mediaThemes = {
@@ -69,7 +75,7 @@ export default function InTheNews() {
         }
       `}</style>
 
-    <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="flex items-center justify-center gap-4">
           <p className="text-center font-mono text-0.5xl font-extrabold uppercase tracking-[0.2em] text-gold-500 lg:text-left">
@@ -83,10 +89,11 @@ export default function InTheNews() {
           As featured in
         </h2>
 
-        {/* Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Cards: 2 x 2 grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
           {mediaMentions.map((item, i) => {
             const theme = mediaThemes[item.name] || defaultTheme;
+            const about = aboutLpi[i % aboutLpi.length];
 
             return (
               <motion.div
@@ -104,14 +111,10 @@ export default function InTheNews() {
                   relative
                   flex
                   flex-col
-                  items-center
                   overflow-hidden
                   rounded-2xl
                   border
                   border-navy-900/10
-                  px-5
-                  py-8
-                  text-center
 
                   shadow-[0_8px_16px_-6px_rgba(10,20,40,0.1),0_20px_45px_-20px_rgba(10,20,40,0.3)]
 
@@ -121,7 +124,7 @@ export default function InTheNews() {
                   hover:border-blue-300
                   hover:shadow-[0_12px_20px_-6px_rgba(37,99,235,0.15),0_28px_55px_-20px_rgba(37,99,235,0.3)]
 
-                  sm:py-9
+                  lg:flex-row
                 "
               >
                 {/* Top brand accent bar */}
@@ -144,36 +147,60 @@ export default function InTheNews() {
                   "
                 />
 
-                {/* Featured badge — brand-tinted */}
-                <span
-                  className="relative z-10 mb-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider sm:text-[11px]"
-                  style={{
-                    backgroundColor: theme.badgeBg,
-                    color: theme.badgeText,
-                  }}
-                >
-                  <FaNewspaper className="text-[10px]" />
-                  {item.name}
-                </span>
+                {/* LEFT: badge + logo + caption */}
+                <div className="relative z-10 flex flex-col items-center px-5 pb-6 pt-9 text-center lg:w-[46%] lg:shrink-0 lg:justify-center lg:py-9">
+                  <span
+                    className="mb-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider sm:text-[11px]"
+                    style={{
+                      backgroundColor: theme.badgeBg,
+                      color: theme.badgeText,
+                    }}
+                  >
+                    <FaNewspaper className="text-[10px]" />
+                    {item.name}
+                  </span>
 
-                {/* Logo with soft brand-colored glow behind it */}
-                <div className="relative z-10 flex h-20 w-full items-center justify-center sm:h-24">
-                  <div
-                    className="pointer-events-none absolute h-20 w-20 rounded-full blur-2xl sm:h-24 sm:w-24"
-                    style={{ backgroundColor: theme.soft }}
-                  />
+                  {/* Logo with soft brand-colored glow behind it */}
+                  <div className="relative flex h-20 w-full items-center justify-center sm:h-24">
+                    <div
+                      className="pointer-events-none absolute h-20 w-20 rounded-full blur-2xl sm:h-24 sm:w-24"
+                      style={{ backgroundColor: theme.soft }}
+                    />
 
-                  <img
-                    src={logos[item.name]}
-                    alt={item.name}
-                    loading="lazy"
-                    className="relative z-10 h-16 w-auto max-w-[11rem] object-contain sm:h-20 sm:max-w-[13rem]"
-                  />
+                    <img
+                      src={logos[item.name]}
+                      alt={item.name}
+                      loading="lazy"
+                      className="relative z-10 h-16 w-auto max-w-[11rem] object-contain sm:h-20 sm:max-w-[13rem]"
+                    />
+                  </div>
+
+                  <p className="mt-4 max-w-[16rem] text-base font-medium leading-relaxed text-black sm:text-[17px]">
+                    {item.caption}
+                  </p>
                 </div>
 
-                <p className="relative z-10 mt-5 max-w-[16rem] text-base font-medium leading-relaxed text-black sm:text-lg">
-                  {item.caption}
-                </p>
+                {/* Divider (horizontal on small, vertical on lg) */}
+                <div className="relative z-10 mx-5 h-px bg-navy-900/10 lg:mx-0 lg:my-8 lg:h-auto lg:w-px" />
+
+                {/* RIGHT: about Legal Papers India */}
+                <div className="relative z-10 flex flex-1 flex-col justify-center px-5 pb-8 pt-6 text-center lg:px-7 lg:py-9 lg:text-left">
+                  <p
+                    className="text-[11px] font-bold uppercase tracking-[0.18em]"
+                    style={{ color: theme.accent }}
+                  >
+                    About Legal Papers India
+                  </p>
+
+                  <span
+                    className="mx-auto mt-2 h-0.5 w-10 rounded-full lg:mx-0"
+                    style={{ backgroundColor: theme.accent }}
+                  />
+
+                  <p className="mt-3 text-sm leading-relaxed text-black/80 sm:text-[15px]">
+                    {about}
+                  </p>
+                </div>
 
                 {/* Bottom brand accent line */}
                 <div

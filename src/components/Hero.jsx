@@ -67,7 +67,7 @@ export default function Hero() {
 
       {/* ================= MAIN CONTAINER ================= */}
 
-       <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-8 px-4 pb-0 pt-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:px-8 lg:pb-14 lg:pt-8">
+      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-8 px-4 pb-0 pt-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:px-8 lg:pb-14 lg:pt-8">
         {/* =====================================================
             LEFT — HEADLINE + CONTENT
         ====================================================== */}
@@ -198,55 +198,229 @@ export default function Hero() {
           </motion.div>
 
           {/* ================= RATING + MINI PROCESS — mobile + desktop ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
+                    <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              boxShadow: [
+                "0 10px 28px -14px rgba(10,30,70,0.3), 0 0 0 0px rgba(249,115,22,0)",
+                "0 10px 28px -14px rgba(10,30,70,0.3), 0 0 0 5px rgba(249,115,22,0.16)",
+                "0 10px 28px -14px rgba(10,30,70,0.3), 0 0 0 0px rgba(249,115,22,0)",
+              ],
+            }}
+            transition={{
+              duration: 0.6,
+              delay: 0.7,
+              ease: "easeOut",
+              boxShadow: {
+                duration: 2.8,
+                delay: 1.8,
+                repeat: Infinity,
+                ease: "easeInOut",
+              },
+            }}
             className="mt-4 max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_28px_-14px_rgba(10,30,70,0.3)] sm:mt-5"
           >
             {/* rating row */}
-            <div className="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-orange-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
-              <div className="flex items-center gap-3">
-                <span className="font-display text-3xl font-extrabold leading-none text-[#126dc4]">
+            <div className="relative flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-orange-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5">
+              {/* Background shine sweep */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <motion.span
+                  className="absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                  animate={{ x: ["-150%", "520%"] }}
+                  transition={{
+                    duration: 2.4,
+                    repeat: Infinity,
+                    repeatDelay: 2.2,
+                    delay: 1.6,
+                    ease: "easeInOut",
+                  }}
+                />
+              </div>
+
+              <div className="relative z-10 flex items-center gap-3">
+                {/* Rating number pop */}
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 260,
+                    damping: 14,
+                    delay: 0.9,
+                  }}
+                  className="font-display text-3xl font-extrabold leading-none text-[#126dc4]"
+                >
                   4.9
-                </span>
+                </motion.span>
+
                 <div>
+                  {/* Stars: pop in one by one, then twinkle */}
                   <div className="flex gap-0.5">
                     {[0, 1, 2, 3, 4].map((s) => (
-                      <Star
+                      <motion.span
                         key={s}
-                        className="h-4 w-4 fill-amber-400 text-amber-400"
-                      />
+                        initial={{ opacity: 0, scale: 0, rotate: -40 }}
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 12,
+                          delay: 1 + s * 0.1,
+                        }}
+                        className="inline-flex"
+                      >
+                        <motion.span
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{
+                            duration: 0.6,
+                            delay: 2.2 + s * 0.15,
+                            repeat: Infinity,
+                            repeatDelay: 3,
+                            ease: "easeInOut",
+                          }}
+                          className="inline-flex"
+                        >
+                          <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                        </motion.span>
+                      </motion.span>
                     ))}
                   </div>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-600">
+
+                  <motion.p
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 1.3 }}
+                    className="mt-0.5 text-xs font-semibold text-slate-600"
+                  >
                     Google rating · 2,401 reviews
-                  </p>
+                  </motion.p>
                 </div>
               </div>
 
-              <span className="w-fit rounded-full bg-orange-500 px-3 py-1 text-xs font-bold text-white shadow-md">
-                1,00,000+ businesses served
-              </span>
+              {/* Animated "businesses served" badge */}
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 1, ease: "easeOut" }}
+                className="relative z-10 mx-1 w-fit"
+              >
+                {/* Blip ring 1 */}
+                <motion.span
+                  className="pointer-events-none absolute inset-0 rounded-full bg-amber-400"
+                  animate={{ scale: [1, 1.18], opacity: [0.55, 0] }}
+                  transition={{
+                    duration: 1.6,
+                    repeat: Infinity,
+                    ease: "easeOut",
+                  }}
+                />
+
+                {/* Blip ring 2 (delayed, for the double "blip blip") */}
+                <motion.span
+                  className="pointer-events-none absolute inset-0 rounded-full bg-orange-400"
+                  animate={{ scale: [1, 1.18], opacity: [0.45, 0] }}
+                  transition={{
+                    duration: 1.6,
+                    delay: 0.5,
+                    repeat: Infinity,
+                    ease: "easeOut",
+                  }}
+                />
+
+                {/* The badge itself */}
+                <motion.span
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{
+                    duration: 1.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="relative z-10 inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_8px_20px_-6px_rgba(249,115,22,0.7)]"
+                >
+                  {/* Live dot */}
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                  </span>
+
+                  <span className="relative z-10">1,00,000+ businesses served</span>
+
+                  {/* Side shine sweep */}
+                  <motion.span
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent"
+                    animate={{ x: ["-120%", "420%"] }}
+                    transition={{
+                      duration: 1.8,
+                      repeat: Infinity,
+                      repeatDelay: 1.2,
+                      ease: "easeInOut",
+                    }}
+                  />
+                </motion.span>
+              </motion.div>
             </div>
 
             {/* mini process row: mobile pe 3 columns (number upar, text neeche) */}
             <div className="grid grid-cols-3 gap-2 px-3 py-4 sm:flex sm:items-center sm:justify-between sm:gap-2 sm:px-5">
               {miniSteps.map((step, i) => (
-                <div
+                <motion.div
                   key={step}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 1.2 + i * 0.15 }}
                   className="flex flex-col items-center gap-1.5 text-center sm:flex-1 sm:flex-row sm:gap-2 sm:text-left"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#126dc4] to-[#1e88e5] text-xs font-bold text-white">
-                    {i + 1}
+                  {/* Number circle with blip ring (runs 1 -> 2 -> 3 in a loop) */}
+                  <span className="relative flex h-7 w-7 shrink-0">
+                    <motion.span
+                      className="pointer-events-none absolute inset-0 rounded-full bg-[#1e88e5]"
+                      animate={{ scale: [1, 1.7], opacity: [0.5, 0] }}
+                      transition={{
+                        duration: 0.9,
+                        delay: 1.8 + i * 0.9,
+                        repeat: Infinity,
+                        repeatDelay: 1.8,
+                        ease: "easeOut",
+                      }}
+                    />
+
+                    <motion.span
+                      animate={{ scale: [1, 1.15, 1] }}
+                      transition={{
+                        duration: 0.9,
+                        delay: 1.8 + i * 0.9,
+                        repeat: Infinity,
+                        repeatDelay: 1.8,
+                        ease: "easeInOut",
+                      }}
+                      className="relative flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#126dc4] to-[#1e88e5] text-xs font-bold text-white"
+                    >
+                      {i + 1}
+                    </motion.span>
                   </span>
+
                   <span className="text-[11px] font-bold leading-tight text-[#173252] sm:text-xs">
                     {step}
                   </span>
+
                   {i < miniSteps.length - 1 && (
-                    <ArrowRight className="ml-auto hidden h-4 w-4 shrink-0 text-orange-500 sm:block" />
+                    <motion.span
+                      animate={{ x: [0, 6, 0] }}
+                      transition={{
+                        duration: 0.9,
+                        delay: 1.8 + i * 0.9,
+                        repeat: Infinity,
+                        repeatDelay: 1.8,
+                        ease: "easeInOut",
+                      }}
+                      className="ml-auto hidden shrink-0 sm:block"
+                    >
+                      <ArrowRight className="h-4 w-4 text-orange-500" />
+                    </motion.span>
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -259,14 +433,14 @@ export default function Hero() {
         <div className="order-2 flex flex-col items-center lg:items-center">
           {/* FORM — Mobile: first, Desktop: second */}
           <motion.div
-  id="top-form"
-  initial={{ opacity: 0, y: 25, scale: 0.97 }}
-  animate={{ opacity: 1, y: 0, scale: 1 }}
-  transition={{ duration: 0.6, delay: 0.35 }}
-  className="relative order-1 mt-2 w-full max-w-sm scroll-mt-4 lg:order-2 lg:mt-8 lg:max-w-md"
->
-  <LeadForm id="lead-form" />
-</motion.div>
+            id="top-form"
+            initial={{ opacity: 0, y: 25, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="relative order-1 mt-2 w-full max-w-sm scroll-mt-4 lg:order-2 lg:mt-8 lg:max-w-md"
+          >
+            <LeadForm id="lead-form" />
+          </motion.div>
 
           {/* BANNER IMAGE — DESKTOP ONLY */}
           <motion.div
