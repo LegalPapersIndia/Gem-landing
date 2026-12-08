@@ -30,12 +30,12 @@ export default function App() {
       <TrustStrip />
       <WhoNeedsGem />
       <GemSelector />
-      <Services />
+      <InTheNews />
       <Pricing />
       <ProcessSteps />
       {/* <WhyUs /> */}
       <DocumentsRequired />
-      <InTheNews />
+       <Services />
       <Gallery />
       <FAQ />
       <AppPromo />
